@@ -2,3 +2,7 @@
 .idea/
 mlflow.db
 mlflow_artifacts/
+__pycache__/
+.pytest_cache/
+.env
+~$*
