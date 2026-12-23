@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "Iris API · Lab 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [{
+    "name": "Predict Iris setosa",
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/v1/predict",
+      "header": [{"key":"Content-Type","value":"application/json"}],
+      "body": {"mode":"raw","raw":"{\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2}"}
+    },
+    "event": [{
+      "listen": "test",
+      "script": {"type":"text/javascript","exec":[
+        "const result = pm.response.json();",
+        "console.log(pm.response.text());",
+        "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+        "pm.test('Class 0', () => pm.expect(result.predicted_class).to.eql(0));",
+        "pm.test('Three probabilities', () => pm.expect(result.probabilities).to.have.lengthOf(3));",
+        "pm.test('Probability range', () => result.probabilities.forEach(p => pm.expect(p).to.be.within(0, 1)));",
+        "pm.test('Probability sum', () => pm.expect(result.probabilities.reduce((a,b) => a+b, 0)).to.be.closeTo(1, 0.00001));",
+        "pm.test('Model version', () => pm.expect(result.model_status).to.eql('iris_onnx_v1.0'));"
+      ]}
+    }]
+  }]
+}
