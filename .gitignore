@@ -6,3 +6,5 @@ __pycache__/
 .pytest_cache/
 .env
 ~$*
+lab04/evidence/
+lab04/data_drift_report.*
