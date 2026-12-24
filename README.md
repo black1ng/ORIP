@@ -1,14 +1,16 @@
-# ОРИП · Классификация ирисов
+# Основы развертывания интеллектуальных приложений
 
-Курский государственный университет · Основы развертывания интеллектуальных приложений
+Курский государственный университет · Алиев А. М. · группа 410
 
-Алиев А. М. · группа 410
-
-| Работа | Реализация | Отчёт |
+| Код | Лабораторная работа | [Отчёты](reports/) |
 |---|---|---|
-| 01 · Версионирование и обучение | [DVC](data/dataset.csv.dvc) · [MLflow](train.py) · [ONNX](export_onnx.py) | [PDF](reports/lab01.pdf) · [Word](reports/lab01.docx) |
-| 02 · REST API и контейнеризация | [FastAPI](main.py) · [Docker](Dockerfile) · [Postman](iris.postman_collection.json) | [PDF](reports/lab02.pdf) · [Word](reports/lab02.docx) |
-| 04 · Мониторинг и дрейф данных | [Prometheus и Grafana](lab04/docker-compose.yml) · [Locust](lab04/locustfile.py) · [Evidently](lab04/drift_detector.py) | [PDF](reports/lab04.pdf) · [Word](reports/lab04.docx) |
+| [lab01](lab01/) | Версионирование данных, обучение и экспорт в ONNX | [PDF](reports/lab01.pdf) · [Word](reports/lab01.docx) |
+| [lab02](lab02/) | REST API и контейнеризация модели | [PDF](reports/lab02.pdf) · [Word](reports/lab02.docx) |
+| [lab03](lab03/) | CI/CD и развёртывание сервиса | — |
+| [lab04](lab04/) | Мониторинг и обнаружение дрейфа данных | [PDF](reports/lab04.pdf) · [Word](reports/lab04.docx) |
+| [lab05](lab05/) | Локальная языковая модель и потоковый чат | — |
+
+Команды каждого раздела выполняются из корня репозитория в отдельном терминале PowerShell.
 
 ## ЛР4 · Мониторинг
 
@@ -29,9 +31,10 @@ py -3.11 -m venv .venv
 
 ## ЛР2 · API в Docker
 
-Модель `iris_model.onnx` уже в репозитории. Из корня проекта с запущенным Docker и свободным портом 8000:
+Для запуска нужны Docker и свободный порт 8000. Модель уже в `lab02`.
 
 ```shell
+cd lab02
 docker build -t iris_api_service:v1.0 .
 docker run -d --name iris_app_container -p 127.0.0.1:8000:8000 iris_api_service:v1.0
 docker logs iris_app_container
@@ -51,7 +54,7 @@ docker logs iris_app_container
 
 ### Проверки
 
-Клиент отправляет пять запросов. Для проверки через Postman импортируйте [коллекцию](iris.postman_collection.json) или запустите Postman CLI.
+В том же терминале запустите клиент для пяти запросов. Для проверки через Postman импортируйте [коллекцию](lab02/iris.postman_collection.json) или запустите Postman CLI.
 
 ```shell
 python -m pip install -r requirements-client.txt
@@ -67,9 +70,10 @@ Iris v2.0: 153 наблюдения, 4 признака, 3 класса. В `tra
 
 ### Установка
 
-```
-python -m venv .venv
-.venv\Scripts\activate
+```powershell
+cd lab01
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install dvc "mlflow==2.8.1" "sqlalchemy<2.1" scikit-learn pandas numpy onnx onnxruntime skl2onnx matplotlib
 ```
 
