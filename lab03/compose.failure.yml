@@ -1,0 +1,3 @@
+services:
+  iris-api:
+    command: ["python", "-c", "raise RuntimeError('Simulated release failure')"]

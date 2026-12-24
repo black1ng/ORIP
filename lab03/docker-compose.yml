@@ -1,0 +1,8 @@
+name: orip-lab3
+services:
+  iris-api:
+    image: ${IMAGE_NAME:-iris_api_service}:${IMAGE_TAG:-local-v1}
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: always

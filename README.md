@@ -29,6 +29,23 @@ py -3.11 -m venv .venv
 
 Остановка из `lab04`: `docker compose stop`.
 
+## ЛР3 · CI/CD и развёртывание
+
+[GitHub Actions](.github/workflows/main.yaml) проверяет код и запускает тесты. После успешной проверки изменений ЛР3 в `main` образ `iris_api_service` публикуется в Docker Hub с полным хешем коммита. Для публикации нужны секреты `DOCKERHUB_USERNAME` и `DOCKERHUB_TOKEN` (Read & Write).
+
+Локальная проверка в PowerShell с Docker Desktop и свободным портом 8000:
+
+```powershell
+cd lab03
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m flake8 .
+.\.venv\Scripts\python.exe -m pytest -v
+.\verify-release.ps1
+```
+
+Скрипт собирает две версии API, меняя метку в копии `main.py`, имитирует сбой запуска и восстанавливает исходный образ. Модель остаётся прежней. [Swagger UI](http://127.0.0.1:8000/docs). Остановка: `docker compose stop`.
+
 ## ЛР2 · API в Docker
 
 Для запуска нужны Docker и свободный порт 8000. Модель уже в `lab02`.
