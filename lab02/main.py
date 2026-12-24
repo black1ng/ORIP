@@ -49,7 +49,6 @@ def predict(data: IrisRequestData):
     input_name = onnx_session.get_inputs()[0].name
     raw_predictions = onnx_session.run(None, {input_name: input_array})
     predicted_class = int(raw_predictions[0][0])
-    # При суммировании голосов деревьев float32 даёт погрешность порядка 1e-7.
     scores = np.clip(raw_predictions[1][0].astype(np.float64), 0.0, 1.0)
     probabilities = (scores / scores.sum()).tolist()
     return {
