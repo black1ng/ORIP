@@ -1,4 +1,4 @@
-# Iris · от обучения модели до REST API
+# ОРИП · Классификация ирисов
 
 Курский государственный университет · Основы развертывания интеллектуальных приложений
 
@@ -8,8 +8,26 @@
 |---|---|---|
 | 01 · Версионирование и обучение | [DVC](data/dataset.csv.dvc) · [MLflow](train.py) · [ONNX](export_onnx.py) | [PDF](reports/lab01.pdf) · [Word](reports/lab01.docx) |
 | 02 · REST API и контейнеризация | [FastAPI](main.py) · [Docker](Dockerfile) · [Postman](iris.postman_collection.json) | [PDF](reports/lab02.pdf) · [Word](reports/lab02.docx) |
+| 04 · Мониторинг и дрейф данных | [Prometheus и Grafana](lab04/docker-compose.yml) · [Locust](lab04/locustfile.py) · [Evidently](lab04/drift_detector.py) | [PDF](reports/lab04.pdf) · [Word](reports/lab04.docx) |
 
-## Запуск API в Docker
+## ЛР4 · Мониторинг
+
+Python 3.11, Docker Desktop, PowerShell. Из корня репозитория:
+
+```powershell
+cd lab04
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lab.txt
+.\run-lab4.ps1
+```
+
+Скрипт запускает тесты, Docker Compose и два прогона Locust по 150 секунд. В первом все запросы одинаковые. Во втором около 90 % запросов содержат изменённые размеры цветка. CSV сохраняются в `evidence/`, результаты сравнения с Iris — в `data_drift_report.html` и `data_drift_report.json`. При повторном запуске эти файлы перезаписываются.
+
+[Метрики API](http://127.0.0.1:8001/metrics) · [Prometheus](http://127.0.0.1:9090/targets) · [Grafana](http://127.0.0.1:3000/d/iris-lab4/mlops-inference-telemetry) · [Locust во время теста](http://127.0.0.1:8089)
+
+Остановка из `lab04`: `docker compose stop`.
+
+## ЛР2 · API в Docker
 
 Модель `iris_model.onnx` уже в репозитории. Из корня проекта с запущенным Docker и свободным портом 8000:
 
@@ -33,7 +51,7 @@ docker logs iris_app_container
 
 ### Проверки
 
-В Python 3.11 запустите клиент для пяти последовательных запросов. Для шести проверок ответа импортируйте [коллекцию](iris.postman_collection.json) в Postman или выполните последнюю команду с Postman CLI.
+Клиент отправляет пять запросов. Для проверки через Postman импортируйте [коллекцию](iris.postman_collection.json) или запустите Postman CLI.
 
 ```shell
 python -m pip install -r requirements-client.txt
@@ -45,8 +63,7 @@ postman collection run iris.postman_collection.json
 
 ## ЛР1 · Воспроизведение обучения
 
-Датасет Iris (153 строки, 4 признака, 3 класса) версионируется в DVC,
-эксперименты логируются в MLflow, лучшая модель экспортируется в ONNX.
+Iris v2.0: 153 наблюдения, 4 признака, 3 класса. В `train.py` заданы параметры зарегистрированной модели: 150 деревьев, максимальная глубина 15.
 
 ### Установка
 
